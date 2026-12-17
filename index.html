@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anorzor mahallasi</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf4ee,#1a0d10);--ink:light-dark(#2a1216,#f6e9e4);--ruby:#b3152f;--deep:light-dark(#7a0e20,#ee7083);--panel:light-dark(#fff,#28151a);--line:light-dark(#ead8d0,#3d2228);--mute:light-dark(#6e5458,#c4aaae)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--ruby);color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:clamp(28px,8vw,44px);line-height:1.05;font-weight:800}
+header p{margin:4px 0 0;opacity:.92}
+.mapbox{position:relative;height:72vh;min-height:380px}
+#map{position:absolute;inset:0}
+.modes{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:2;display:flex;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.25);overflow:hidden}
+.modes button{font:700 16px system-ui,sans-serif;min-height:44px;min-width:76px;padding:0 14px;border:0;background:#fff;color:#2a1216;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--ruby);color:#fff}
+.modes button:focus-visible{outline:3px solid #2a1216;outline-offset:-3px}
+.info{max-width:900px;margin:0 auto;padding:20px 16px 32px}
+.info h2{margin:0 0 10px;font-size:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.addr{font-size:18px;font-weight:600}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.note{font-size:13px;color:var(--mute)}
+.rd{fill:none;stroke:light-dark(#e6d9d1,#4a2f36);stroke-linecap:round}
+.av{stroke:#e3a43a}
+.ar{fill:light-dark(#f8dde0,#43161f);stroke:var(--ruby);stroke-width:4;stroke-dasharray:12 7;stroke-linejoin:round}
+.t{font:600 15px system-ui,sans-serif;fill:var(--ink)}
+.s{font:13px system-ui,sans-serif;fill:var(--mute)}
+.b{font:800 28px system-ui,sans-serif;fill:var(--deep)}
+.sn{font:700 14px system-ui,sans-serif;fill:var(--ink)}
+
+#fb{display:none;position:absolute;inset:0;overflow:auto;background:var(--panel);padding:8px}
+#fb svg{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+#fb p{margin:6px auto;max-width:900px;font-size:13px;color:var(--mute);text-align:center}
+.mapbox.off #map,.mapbox.off .modes{display:none}.mapbox.off #fb{display:block}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:18px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.grp h3{margin:0 0 8px;font-size:15px;color:var(--deep)}
+.pl{display:flex;flex-direction:column;padding:6px 0;border-top:1px solid var(--line)}.pl:first-of-type{border-top:0}
+.pl img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin:4px 0 8px;background:var(--line)}
+.pl b{font-size:16px}.pl span{font-size:14px;color:var(--mute);line-height:1.4}
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 0;background:var(--ruby);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<header>
+<h1>Anorzor mahallasi</h1>
+<p>Toshkent shahri, Yunusobod tumani</p>
+</header>
+
+<div class="mapbox">
+<div class="modes" role="group" aria-label="Xarita ko'rinishi">
+<button type="button" id="m2d" aria-pressed="false">2D</button>
+<button type="button" id="m3d" aria-pressed="false">3D</button>
+<button type="button" id="msat" aria-pressed="true">Sputnik</button>
+</div>
+<div id="map" aria-label="Anorzor mahallasi xaritasi"></div>
+<div id="fb"><svg viewBox="0 0 800 620" role="img" aria-label="Anorzor mahallasi chegarasi va mo'ljallari sxemasi">
+<path class="rd av" stroke-width="30" d="M690 0V620"/>
+<path class="rd" stroke-width="16" d="M0 80H690M70 80V560M0 540H690M300 540V620"/>
+<path class="ar" d="M90 100H500L560 150H670V520H90Z"/>
+<path d="M500 100L560 150H670V100Z" style="fill:light-dark(#dfe7d6,#26332a);stroke:none"/>
+<text class="s" x="585" y="128" text-anchor="middle">Oqilota qabristoni</text>
+<path class="rd" stroke-width="10" d="M690 300H120M380 300V520M220 300V180"/>
+<text class="b" x="300" y="215" text-anchor="middle">ANORZOR</text>
+<text class="s" x="300" y="238" text-anchor="middle">mahalla hududi</text>
+<text class="sn" x="420" y="292" text-anchor="middle">Anorzor ko'chasi</text>
+<text class="sn" x="360" y="70" text-anchor="middle">Oqilota ko'chasi</text>
+<text class="sn" x="360" y="572" text-anchor="middle">Ahmad Donish ko'chasi</text>
+<text class="sn" transform="translate(52 320) rotate(-90)" text-anchor="middle">G'ayratiy ko'chasi</text>
+<text class="sn" transform="translate(735 320) rotate(90)" text-anchor="middle">Amir Temur shoh ko'chasi</text>
+<g transform="translate(640 300)"><path d="M0 0C-16-20-18-30-18-38a18 18 0 0 1 36 0c0 8-2 18-18 38Z" fill="#b3152f" stroke="#fff" stroke-width="3"/><circle cy="-38" r="7" fill="#fff"/></g>
+<text class="t" x="620" y="232" text-anchor="end">Mahalla qo'mitasi</text>
+<text class="s" x="620" y="250" text-anchor="end">Anorzor ko'ch., 2</text>
+<rect x="110" y="470" width="150" height="40" rx="6" fill="#c9d4ec" stroke="#4a66c4"/>
+<text class="s" x="185" y="495" text-anchor="middle" style="fill:#1f2f63">7-shahar shifoxonasi</text>
+<rect x="420" y="430" width="230" height="80" rx="6" fill="none" stroke="var(--mute)" stroke-dasharray="4 4"/>
+<text class="s" x="535" y="458" text-anchor="middle">Yunusobod 2-mavze</text>
+<text class="s" x="535" y="476" text-anchor="middle">11, 12, 37, 38-uylar</text>
+<text class="s" x="535" y="494" text-anchor="middle">tuman jinoyat ishlari sudi</text>
+<circle cx="410" cy="360" r="9" fill="#2f7d60"/><text class="s" x="424" y="365">Turizm kolleji</text>
+<circle cx="410" cy="392" r="9" fill="#a86b1d"/><text class="s" x="424" y="397">31-sonli Mehribonlik uyi</text>
+<circle cx="250" cy="390" r="9" fill="#5b4bb3"/><text class="s" x="264" y="395">Sport majmuasi</text>
+<circle cx="690" cy="600" r="16" fill="#1d4fb8"/><text x="690" y="606" text-anchor="middle" style="font:800 16px system-ui;fill:#fff">M</text>
+<text class="t" x="668" y="606" text-anchor="end">↓ "Shahriston" metro tomonga</text>
+</svg>
+<p>Interaktiv xarita yuklanmadi (internet yoki brauzer cheklovi), shuning uchun mahalla sxemasi ko'rsatildi.</p></div>
+</div>
+
+<div class="info">
+<h2>Manzil</h2>
+<div class="card">
+<div class="addr">100099, Toshkent, Yunusobod tumani, Anorzor ko'chasi, 2-uy</div>
+<div class="note">Anorzor mahalla qo'mitasi</div>
+</div>
+<h2>Chegaralari</h2>
+<div class="card"><ul>
+<li>Amir Temur shoh ko'chasi</li>
+<li>Oqilota ko'chasi va Oqilota qabristoni</li>
+<li>G'ayratiy ko'chasi</li>
+<li>Ahmad Donish ko'chasi (7-shahar klinik shifoxonasi)</li>
+</ul></div>
+<h2>Mahalla ichida</h2>
+<div class="card"><ul>
+<li>Anorzor ko'chasi, Anorzor 2-tor va 3-o'tish yo'llari</li>
+<li>Turizm kolleji (Ahmad Donish ko'ch., 28)</li>
+<li>31-sonli Mehribonlik uyi</li>
+<li>Sport majmuasi</li>
+<li>Yunusobod 2-mavze, 11, 12, 37, 38-uylar</li>
+</ul></div>
+<h2>Mahalladagi joylar</h2>
+<p class="note" style="margin:0 0 12px">Anorzor ko'chasi va mahalla atrofidagi joylar. Ma'lumotlar ochiq katalog (Golden Pages, 2GIS) va rasmiy chegara tavsifidan olingan, ayrimlari eskirgan bo'lishi mumkin.</p>
+<div class="places"><div class="grp"><h3>Masjid</h3><div class="pl"><img src="rasmlar/muhammad-nosir-hoji-jome-masjidi.jpg" alt="Muhammad Nosir hoji jome masjidi" loading="lazy" onerror="this.remove()"><b>“Muhammad Nosir hoji” jome masjidi</b><span>Oqilota ko'chasi, Velara Hotel'dan taxminan 100 metr narida.</span></div></div><div class="grp"><h3>Do'kon va savdo</h3><div class="pl"><img src="rasmlar/assorti-market-dokoni.jpg" alt="Assorti Market do'koni" loading="lazy" onerror="this.remove()"><b>“Assorti Market” do'koni</b><span>Anorzor ko'chasi, mahalla qo'mitasi va Velara Hotel yonida.</span></div><div class="pl"><img src="rasmlar/anor-plaza-savdo-markazi.jpg" alt="Anor Plaza savdo markazi" loading="lazy" onerror="this.remove()"><b>“Anor Plaza” savdo markazi</b><span>Velara Hotel va tuman gaz idorasi yaqinida.</span></div></div><div class="grp"><h3>Ovqatlanish</h3><div class="pl"><img src="rasmlar/anorzor-choyxonasi.jpg" alt="Anorzor choyxonasi" loading="lazy" onerror="this.remove()"><b>“Anorzor” choyxonasi</b><span>Anorzor 3-o'tish yo'li, 2/1. O'zbek taomlari: osh, lag'mon, sho'rva, chuchvara, somsa.</span></div><div class="pl"><img src="rasmlar/shohsaroy-restorani.jpg" alt="Shohsaroy restorani" loading="lazy" onerror="this.remove()"><b>“Shohsaroy” restorani</b><span>Garnet Hotel yaqinida.</span></div></div><div class="grp"><h3>Ta'lim</h3><div class="pl"><img src="rasmlar/53-sonli-maktab.jpg" alt="53-sonli maktab" loading="lazy" onerror="this.remove()"><b>53-sonli maktab</b><span>Anorzor ko'chasi, Yunusobod 2-mavze, “Uchkun” sport majmuasi yaqinida.</span></div><div class="pl"><img src="rasmlar/turizm-kolleji.jpg" alt="Turizm kolleji" loading="lazy" onerror="this.remove()"><b>Turizm kolleji</b><span>Ahmad Donish ko'chasi, 28-uy. Rasman mahalla hududiga kiradi.</span></div><div class="pl"><img src="rasmlar/31-sonli-mehribonlik-uyi.jpg" alt="31-sonli Mehribonlik uyi" loading="lazy" onerror="this.remove()"><b>31-sonli Mehribonlik uyi</b><span>Yunusobod 2-mavze. Mahalla hududida.</span></div></div><div class="grp"><h3>Sog'liq</h3><div class="pl"><img src="rasmlar/7-shahar-klinik-shifoxonasi.jpg" alt="7-shahar klinik shifoxonasi" loading="lazy" onerror="this.remove()"><b>7-shahar klinik shifoxonasi</b><span>Ahmad Donish ko'chasi, mahalla chegarasida. Avval 17-shifoxona deb atalgan.</span></div><div class="pl"><img src="rasmlar/doktor-bubnovskiy-markazi-filiali.jpg" alt="Doktor Bubnovskiy markazi filiali" loading="lazy" onerror="this.remove()"><b>“Doktor Bubnovskiy markazi” filiali</b><span>Anorzor ko'chasi, 42B. Tibbiyot markazi filiali.</span></div><div class="pl"><img src="rasmlar/anfa-clinic-klinikasi.jpg" alt="Anfa Clinic klinikasi" loading="lazy" onerror="this.remove()"><b>“Anfa Clinic” klinikasi</b><span>53-sonli maktab yaqinida.</span></div></div><div class="grp"><h3>Sport</h3><div class="pl"><img src="rasmlar/uchkun-sport-majmuasi.jpg" alt="Uchkun sport majmuasi" loading="lazy" onerror="this.remove()"><b>“Uchkun” sport majmuasi</b><span>53-sonli maktab yonida.</span></div><div class="pl"><img src="rasmlar/get-fit-fitnes-klubi.jpg" alt="Get Fit fitnes klubi" loading="lazy" onerror="this.remove()"><b>“Get Fit” fitnes klubi</b><span>Anorzor ko'chasi, 3A.</span></div></div><div class="grp"><h3>Mehmonxonalar</h3><div class="pl"><img src="rasmlar/velara-hotel.jpg" alt="Velara Hotel" loading="lazy" onerror="this.remove()"><b>Velara Hotel</b><span>Anorzor ko'chasi, 1A.</span></div><div class="pl"><img src="rasmlar/garnet-hotel.jpg" alt="Garnet Hotel" loading="lazy" onerror="this.remove()"><b>Garnet Hotel</b><span>Anorzor ko'chasi, 65.</span></div><div class="pl"><img src="rasmlar/shoxjon-mehmonxonasi.jpg" alt="Shoxjon mehmonxonasi" loading="lazy" onerror="this.remove()"><b>“Shoxjon” mehmonxonasi</b><span>Anorzor ko'chasi, 67.</span></div></div><div class="grp"><h3>Boshqa</h3><div class="pl"><img src="rasmlar/yunusobod-tuman-gaz-taminoti.jpg" alt="Yunusobod tuman gaz ta'minoti" loading="lazy" onerror="this.remove()"><b>Yunusobod tuman gaz ta'minoti</b><span>Anorzor ko'chasi, 4A.</span></div><div class="pl"><img src="rasmlar/yunusobod-tuman-jinoyat-ishlari-sudi.jpg" alt="Yunusobod tuman jinoyat ishlari sudi" loading="lazy" onerror="this.remove()"><b>Yunusobod tuman jinoyat ishlari sudi</b><span>Mahalla hududida, 2-mavze uylari yonida.</span></div><div class="pl"><img src="rasmlar/oqilota-qabristoni.jpg" alt="Oqilota qabristoni" loading="lazy" onerror="this.remove()"><b>Oqilota qabristoni</b><span>Mahallaning Oqilota ko'chasi tomonidagi chegarasida.</span></div></div></div>
+<p class="note">Chegara ko'chalari Toshkent shahar hokimining mahallalar chegarasi to'g'risidagi qaroridan olingan. Xarita: OpenStreetMap, OpenFreeMap; sputnik surati: Esri.</p>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+{
+const box=document.querySelector('.mapbox');
+let ok=false;
+const fail=()=>{if(!ok)box.classList.add('off')};
+window.addEventListener('error',e=>{if(!ok&&(!e.filename||/maplibre/.test(e.filename)||e.message==='Script error.'))fail()});
+setTimeout(fail,15000);
+if(typeof maplibregl==='undefined'){fail()}else{try{
+const C=[69.28523,41.35607];
+const map=new maplibregl.Map({
+container:'map',
+style:'https://tiles.openfreemap.org/styles/liberty',
+center:C,zoom:16,minZoom:14.5,maxZoom:19,
+maxBounds:[[69.265,41.343],[69.305,41.369]],
+attributionControl:{compact:true}
+});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
+const el=document.createElement('div');el.className='pin';el.title='Anorzor mahalla qo\'mitasi';
+new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(C).setPopup(new maplibregl.Popup({offset:28}).setText('Anorzor mahalla qo\'mitasi, Anorzor ko\'chasi, 2')).addTo(map);
+
+const btn={d2:document.getElementById('m2d'),d3:document.getElementById('m3d'),sat:document.getElementById('msat')};
+const vis=(id,on)=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none')};
+
+map.on('error',e=>{if(!ok)console.warn(e&&e.error)});
+map.once('idle',()=>{ok=true});
+map.on('load',()=>{
+map.addSource('esri',{type:'raster',tileSize:256,maxzoom:19,
+tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+attribution:'Imagery © Esri'});
+const firstSymbol=map.getStyle().layers.find(l=>l.type==='symbol');
+map.addLayer({id:'sat',type:'raster',source:'esri',layout:{visibility:'none'}},firstSymbol&&firstSymbol.id);
+set('sat');
+});
+
+function set(m){
+for(const k in btn)btn[k].setAttribute('aria-pressed',String(k===m));
+vis('sat',m==='sat');
+vis('building-3d',m==='d3');
+vis('building',m!=='d3');
+if(m==='d3')map.easeTo({pitch:60,bearing:-25,zoom:16.6,duration:900});
+else map.easeTo({pitch:0,bearing:0,duration:700});
+}
+btn.d2.addEventListener('click',()=>set('d2'));
+btn.d3.addEventListener('click',()=>set('d3'));
+btn.sat.addEventListener('click',()=>set('sat'));
+}catch(err){fail()}}
+}
+</script>
+</body>
+</html>

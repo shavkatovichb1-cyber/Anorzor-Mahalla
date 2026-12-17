@@ -1,0 +1,23 @@
+Har bir joyning rasmini shu papkaga quyidagi nom bilan qo'ying (JPG):
+
+muhammad-nosir-hoji-jome-masjidi.jpg  ->  "Muhammad Nosir hoji" jome masjidi
+assorti-market-dokoni.jpg  ->  "Assorti Market" do'koni
+anor-plaza-savdo-markazi.jpg  ->  "Anor Plaza" savdo markazi
+anorzor-choyxonasi.jpg  ->  "Anorzor" choyxonasi
+shohsaroy-restorani.jpg  ->  "Shohsaroy" restorani
+53-sonli-maktab.jpg  ->  53-sonli maktab
+turizm-kolleji.jpg  ->  Turizm kolleji
+31-sonli-mehribonlik-uyi.jpg  ->  31-sonli Mehribonlik uyi
+7-shahar-klinik-shifoxonasi.jpg  ->  7-shahar klinik shifoxonasi
+doktor-bubnovskiy-markazi-filiali.jpg  ->  "Doktor Bubnovskiy markazi" filiali
+anfa-clinic-klinikasi.jpg  ->  "Anfa Clinic" klinikasi
+uchkun-sport-majmuasi.jpg  ->  "Uchkun" sport majmuasi
+get-fit-fitnes-klubi.jpg  ->  "Get Fit" fitnes klubi
+velara-hotel.jpg  ->  Velara Hotel
+garnet-hotel.jpg  ->  Garnet Hotel
+shoxjon-mehmonxonasi.jpg  ->  "Shoxjon" mehmonxonasi
+yunusobod-tuman-gaz-taminoti.jpg  ->  Yunusobod tuman gaz ta'minoti
+yunusobod-tuman-jinoyat-ishlari-sudi.jpg  ->  Yunusobod tuman jinoyat ishlari sudi
+oqilota-qabristoni.jpg  ->  Oqilota qabristoni
+
+Rasm bo'lmagan joy rasmsiz ko'rinadi.
