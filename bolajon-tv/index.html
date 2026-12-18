@@ -3,81 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bolajon TV — yaxshi multfilmlar va foydali videolar</title>
-<meta name="description" content="Bolalar uchun tanlangan multfilmlar va foydali videolar: o'zbek, rus va ingliz tillarida. Shorts yo'q.">
+<title>Bolajon TV — multfilmlar va foydali videolar</title>
+<meta name="description" content="Bolalar uchun xavfsiz video sayt: o'zbek, rus va ingliz tillarida multfilmlar va foydali videolar. Shorts yo'q, YouTube'ga chiqib ketmaydi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0f1a3a);--ink:light-dark(#1b2240,#f3f1ea);--soft:light-dark(#5b6386,#b9bfdb);--sky:#2148b8;--sun:#ffc83d;--pink:#ff5d8f;--card:light-dark(#ffffff,#18275a);--line:light-dark(#e6e1d3,#2a3a70)}
+:root{color-scheme:light;--sky:#46bdf9;--sky2:#8fdcff;--sun:#ffd23f;--pink:#ff6fae;--purple:#8c6cff;--orange:#ff9f1c;--grass:#6ccf4f;--cream:#fff7e6;--ink:#24305e;--soft:#5d678f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+:focus-visible{outline:4px solid var(--purple);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--sky);color:#fff;padding:22px 16px 26px}
-.hero .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
-.screen{position:relative;aspect-ratio:16/9;background:#0a1230;border-radius:18px;overflow:hidden;box-shadow:0 0 0 6px var(--pink)}
-.screen iframe,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
-.shield{position:absolute;inset:0;z-index:2;cursor:pointer;background:transparent}
-.screen .ph{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:20px;color:#cfd8ff;font-weight:800;font-size:20px;background:#0a1230}
-.big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(255,200,61,.95);color:#1b2240;font-size:36px;display:none;place-items:center;z-index:3;pointer-events:none}
-.screen.paused .big{display:grid}
-.ctrl{display:flex;gap:8px;align-items:center;margin-top:10px}
-.ctrl button{border:0;border-radius:12px;min-width:44px;min-height:44px;font-size:20px;background:rgba(255,255,255,.16);color:#fff}
-.ctrl input{flex:1;accent-color:var(--sun);height:44px}
-.ctrl small{font-weight:800;font-variant-numeric:tabular-nums;color:#dfe6ff;white-space:nowrap}
-#stage:fullscreen{background:#000;display:flex;flex-direction:column;justify-content:center;padding:12px}
-#stage:fullscreen .screen{aspect-ratio:auto;flex:1;border-radius:0;box-shadow:none}
-.now{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.now b{flex:1 1 260px;font-size:18px;line-height:1.3}
-.now button{border:0;border-radius:99px;min-height:44px;padding:0 18px;font-weight:800;background:var(--sun);color:#1b2240}
-.side h1{font-size:clamp(36px,6vw,58px);font-weight:800}
-.side h1 b{color:var(--sun)}
-.side p{margin:8px 0 0;color:#dfe6ff}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.badges span{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 14px;font-weight:800;font-size:15px}
-.langs{margin-top:16px;display:grid;gap:8px}
-.langs div{display:flex;justify-content:space-between;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 14px;font-weight:700}
-.timer{margin-top:16px;background:rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;display:grid;gap:6px}
-.tbar{height:12px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
-.tbar i{display:block;height:100%;width:0;background:var(--sun);border-radius:99px}
-.timer small{color:#dfe6ff;font-weight:700}
-.timer button{justify-self:start;border:0;border-radius:99px;min-height:40px;padding:0 14px;font-weight:800;background:rgba(255,255,255,.2);color:#fff;font-size:15px}
-@media(max-width:820px){.hero .in{grid-template-columns:1fr}.side{order:-1}.langs{display:none}}
-.lock{position:fixed;inset:0;z-index:50;background:#1b2a6b;color:#fff;display:none;place-items:center;text-align:center;padding:20px}
-.lock.on{display:grid}
-.lock .card{max-width:440px;width:100%}
-.lock .moon{font-size:84px;line-height:1}
-.lock h2{font-size:clamp(32px,6vw,46px);margin:10px 0 6px}
-.lock p{color:#dfe6ff;margin:0 0 18px}
-.lock form{background:rgba(255,255,255,.1);border-radius:18px;padding:16px;display:grid;gap:10px}
-.lock label{font-weight:800}
-.lock input{font:inherit;font-size:18px;border:0;border-radius:12px;padding:10px 14px;min-height:46px;text-align:center}
-.lock .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.lock button{border:0;border-radius:99px;min-height:44px;padding:0 16px;font-weight:800;background:var(--sun);color:#1b2240}
-.lock button.alt{background:rgba(255,255,255,.2);color:#fff}
-.lock .err{color:var(--sun);font-weight:800;min-height:1.5em}
+.sky{background:linear-gradient(var(--sky),var(--sky2));position:relative;overflow:hidden;padding:18px 16px 70px}
+.sky .deco{position:absolute;inset:0;pointer-events:none}
+.cloud{position:absolute;animation:drift 40s linear infinite}
+@keyframes drift{from{transform:translateX(-10vw)}to{transform:translateX(110vw)}}
+.sky .in{position:relative;max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px;align-items:start}
+.logo{display:flex;align-items:center;gap:12px}
+.logo h1{font-size:clamp(40px,7vw,68px);font-weight:800;letter-spacing:.5px;text-shadow:0 4px 0 rgba(36,48,94,.18)}
+.logo h1 span{display:inline-block}
+.logo h1 span:nth-child(odd){transform:rotate(-6deg)}.logo h1 span:nth-child(even){transform:rotate(5deg) translateY(-3px)}
+.tagline{color:#fff;font-weight:800;font-size:18px;margin:6px 0 0;text-shadow:0 2px 0 rgba(36,48,94,.25)}
+.chipsT{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chipsT span{background:#fff;border-radius:99px;padding:6px 14px;font-weight:900;font-size:15px;box-shadow:0 3px 0 rgba(36,48,94,.15)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:60px;width:100%}
+@media(max-width:860px){.sky .in{grid-template-columns:1fr}.side{order:-1}}
 </style>
-<header class="hero">
+<header class="sky">
+  <svg class="deco" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+    <g class="cloud" style="animation-duration:55s"><ellipse cx="80" cy="70" rx="60" ry="22" fill="#fff" opacity=".9"/><ellipse cx="110" cy="55" rx="40" ry="26" fill="#fff" opacity=".9"/></g>
+    <g class="cloud" style="animation-duration:70s;animation-delay:-30s"><ellipse cx="80" cy="150" rx="70" ry="24" fill="#fff" opacity=".8"/><ellipse cx="60" cy="132" rx="38" ry="26" fill="#fff" opacity=".8"/></g>
+    <g fill="#fff" opacity=".9"><path d="M640 22l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/><path d="M1140 170l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/></g>
+  </svg>
   <div class="in">
-    <div>
-      <div id="stage">
-        <div class="screen" id="screen"><div id="yt"></div><div class="shield" id="shield" aria-hidden="true"></div><div class="big" aria-hidden="true">▶</div><div class="ph" id="ph">Pastdagi istalgan videoni bosing, u shu yerda ochiladi ▶</div></div>
-        <div class="ctrl"><button id="pp" aria-label="Ijro / pauza">▶</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Vaqt"><small id="time">0:00 / 0:00</small><button id="mute" aria-label="Ovoz">🔊</button><button id="fs" aria-label="To'liq ekran">⛶</button></div>
+    <section aria-label="Pleyer">
+      <style>
+      .tv{position:relative;margin-top:26px}
+      .ant{position:absolute;left:50%;top:-34px;width:120px;height:40px;transform:translateX(-50%)}
+      .tvbox{background:var(--orange);border-radius:30px;padding:14px;box-shadow:0 8px 0 #d97c00}
+      .screen{position:relative;aspect-ratio:16/9;background:#1d2a5c;border-radius:20px;overflow:hidden}
+      .screen iframe,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+      .shield{position:absolute;inset:0;z-index:2;cursor:pointer}
+      .ph{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:20px;background:#1d2a5c;color:#fff}
+      .ph b{display:block;font:800 clamp(22px,3.4vw,32px)/1.1 "Baloo 2",sans-serif;margin-top:8px}
+      .ph small{color:#c9d3ff;font-weight:700}
+      .big{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:var(--sun);color:var(--ink);font-size:40px;display:none;place-items:center;z-index:3;pointer-events:none;box-shadow:0 6px 0 #d9a900}
+      .screen.paused .big{display:grid}
+      .ctrl{display:flex;gap:8px;align-items:center;margin-top:12px}
+      .ctrl button{border:0;border-radius:16px;min-width:50px;min-height:50px;font-size:22px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #d97c00}
+      .ctrl button:active{transform:translateY(3px);box-shadow:0 1px 0 #d97c00}
+      .ctrl input{flex:1;accent-color:var(--pink);height:44px}
+      .ctrl small{font-weight:900;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+      .now{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+      .now b{flex:1 1 240px;font-size:19px;line-height:1.25;color:#fff;text-shadow:0 2px 0 rgba(36,48,94,.3)}
+      .btn{border:0;border-radius:99px;min-height:48px;padding:0 20px;font-weight:900;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(36,48,94,.25)}
+      .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(36,48,94,.25)}
+      .btn.y{background:var(--sun)}.btn.p{background:var(--pink);color:#fff}
+      #stage:fullscreen{background:#000;display:flex;flex-direction:column;justify-content:center;padding:12px}
+      #stage:fullscreen .tvbox{flex:1;display:flex;flex-direction:column;border-radius:0;background:#000;box-shadow:none;padding:0}
+      #stage:fullscreen .screen{aspect-ratio:auto;flex:1;border-radius:0}
+      #stage:fullscreen .ant{display:none}
+      </style>
+      <div id="stage" class="tv">
+        <svg class="ant" viewBox="0 0 120 40" aria-hidden="true"><path d="M60 38L28 6M60 38L92 6" stroke="#d97c00" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="6" r="7" fill="#ff6fae"/><circle cx="94" cy="6" r="7" fill="#8c6cff"/></svg>
+        <div class="tvbox">
+          <div class="screen" id="screen"><div id="yt"></div><div class="shield" id="shield" aria-hidden="true"></div><div class="big" aria-hidden="true">▶</div>
+            <div class="ph" id="ph"><div><svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="42" fill="#ffd23f"/><circle cx="32" cy="38" r="5" fill="#24305e"/><circle cx="58" cy="38" r="5" fill="#24305e"/><path d="M28 55q17 16 34 0" stroke="#24305e" stroke-width="5" fill="none" stroke-linecap="round"/></svg><b>Qaysi multfilmni ko'ramiz?</b><small>Pastdagi rasmni bos!</small></div></div>
+          </div>
+          <div class="ctrl"><button id="pp" aria-label="Ijro / pauza">▶</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Vaqt"><small id="time">0:00</small><button id="mute" aria-label="Ovoz">🔊</button><button id="fs" aria-label="Katta ekran">⛶</button></div>
+        </div>
       </div>
-      <div class="now"><b id="ttl">Video tanlang</b><button id="prev">◀ Oldingi</button><button id="next">Keyingi ▶</button></div>
-    </div>
+      <div class="now"><b id="ttl">Video tanlang</b><button class="btn" id="prev">◀ Oldingi</button><button class="btn y" id="next">Keyingi ▶</button><button class="btn p" id="rand">🎲 Tasodifiy</button></div>
+    </section>
+
     <div class="side">
-      <h1>Bolajon <b>TV</b></h1>
-      <p>Bolalar uchun yaxshi multfilmlar va foydali videolar. Hammasi faqat rasmiy kanallardan olingan, Shorts umuman yo'q.</p>
-      <div class="badges"><span id="count">Yuklanmoqda…</span><span>✓ Shorts yo'q</span></div>
+      <style>
+      .timer{margin-top:16px;background:#fff;border-radius:22px;padding:14px 16px;display:grid;gap:8px;box-shadow:0 5px 0 rgba(36,48,94,.15)}
+      .timer b{font-size:17px}
+      .tbar{height:16px;border-radius:99px;background:#eef1ff;overflow:hidden}
+      .tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--grass),var(--sun),var(--pink));border-radius:99px}
+      .timer small{color:var(--soft);font-weight:800}
+      .timer button{justify-self:start;border:0;border-radius:99px;min-height:40px;padding:0 14px;font-weight:800;background:#eef1ff;color:var(--ink);font-size:15px}
+      .langs{margin-top:14px;display:grid;gap:8px}
+      .langs div{display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.75);border-radius:16px;padding:8px 14px;font-weight:800}
+      @media(max-width:860px){.langs{display:none}}
+      </style>
+      <div class="logo"><h1><span style="color:#ff6fae">B</span><span style="color:#ffd23f">o</span><span style="color:#8c6cff">l</span><span style="color:#fff">a</span><span style="color:#ff9f1c">j</span><span style="color:#6ccf4f">o</span><span style="color:#ff6fae">n</span> <span style="color:#fff">T</span><span style="color:#ffd23f">V</span></h1></div>
+      <p class="tagline">Multfilmlar, qo'shiqlar va bilimlar! O'zbekcha, ruscha va inglizcha.</p>
+      <div class="chipsT"><span id="count">⏳ Yuklanmoqda…</span><span>🚫 Shorts yo'q</span><span>🔒 Xavfsiz</span></div>
       <div class="timer">
         <b>⏰ Bugungi ko'rish vaqti</b>
         <div class="tbar"><i id="tfill"></i></div>
@@ -87,47 +107,70 @@ button{font:inherit;cursor:pointer}
       <div class="langs" id="langstat"></div>
     </div>
   </div>
+  <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0z" fill="#6ccf4f"/><path d="M0 42 Q150 18 300 42 T600 42 T900 42 T1200 42 V60 H0z" fill="#fff7e6"/></svg>
 </header>
 
 <style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:3px dashed #ffd9a0}
 .bar .in{max-width:1240px;margin:auto;padding:10px 16px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-.chips button{flex:none;border:2px solid var(--line);border-radius:99px;padding:8px 15px;min-height:44px;background:var(--card);color:var(--ink);font-weight:800}
-.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b2240}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.chips button{flex:none;border:0;border-radius:99px;padding:8px 16px;min-height:46px;background:#fff;color:var(--ink);font-weight:900;box-shadow:0 4px 0 #e9dcc0}
+.chips button[aria-pressed=true]{background:var(--purple);color:#fff;box-shadow:0 4px 0 #5f45c9}
+#type button[aria-pressed=true]{background:var(--pink);box-shadow:0 4px 0 #d44a8a}
 .search{flex:1 1 200px;display:flex}
-.search input{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:99px;padding:9px 16px;background:var(--card);color:var(--ink);min-height:44px}
+.search input{width:100%;font:inherit;font-size:16px;font-weight:700;border:3px solid #ffe2b0;border-radius:99px;padding:8px 18px;background:#fff;color:var(--ink);min-height:48px}
 </style>
 <nav class="bar" aria-label="Filtrlar">
   <div class="in">
     <div class="chips" id="lang" role="group" aria-label="Til"></div>
     <div class="chips" id="type" role="group" aria-label="Turi"></div>
-    <label class="search"><input id="q" type="search" placeholder="Qidirish…" aria-label="Video qidirish"></label>
+    <label class="search"><input id="q" type="search" placeholder="🔍 Qidirish…" aria-label="Video qidirish"></label>
   </div>
 </nav>
 
 <style>
-main{max-width:1240px;margin:auto;padding:20px 16px 60px}
-.sec{margin-bottom:34px}
-.sec h2{font-size:clamp(24px,3.6vw,34px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sec h2 i{width:14px;height:14px;border-radius:50%;flex:none}
-.sec h2 em{font:800 13px Nunito,sans-serif;font-style:normal;border-radius:99px;padding:3px 10px;background:var(--card);border:1px solid var(--line)}
-.sec .sub{color:var(--soft);margin:4px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
-.v{border:0;padding:0;text-align:start;background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 var(--line);transition:transform .15s;position:relative}
-.v:hover{transform:translateY(-3px)}
-.v.on{box-shadow:0 0 0 4px var(--pink)}
-.v img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:color-mix(in srgb,var(--sky) 25%,var(--card))}
-.v span{display:block;padding:8px 10px 12px;font-weight:700;font-size:15px;line-height:1.3;min-height:3.4em}
-.golink{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:800;color:var(--ink);text-decoration:none}
-.warn{background:var(--sun);color:#1b2240;border-radius:16px;padding:16px 20px;margin-bottom:24px;font-weight:700}
-.warn b{display:block;font-size:19px;margin-bottom:4px}
-.empty{padding:40px 0;color:var(--soft);font-size:18px}
-footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 40px}
+main{max-width:1240px;margin:auto;padding:24px 16px 40px}
+.sec{margin-bottom:38px}
+.sec h2{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:clamp(24px,3.6vw,34px);color:#fff;padding:6px 20px 4px;border-radius:18px;transform:rotate(-1.2deg);box-shadow:0 5px 0 rgba(36,48,94,.18)}
+.sec h2 em{font:900 13px Nunito,sans-serif;font-style:normal;border-radius:99px;padding:3px 10px;background:rgba(255,255,255,.3)}
+.sec .sub{color:var(--soft);margin:10px 0 14px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.v{border:4px solid var(--c);padding:0;text-align:start;background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 6px 0 var(--c);transition:transform .18s;position:relative}
+.v:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.v:nth-child(even):hover{transform:translateY(-4px) rotate(1.5deg)}
+.v.on{outline:5px solid var(--sun);outline-offset:2px}
+.v .th{position:relative;display:block}
+.v img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e8f6ff}
+.v .th::after{content:"▶";position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:16px;color:var(--ink);box-shadow:0 3px 0 #d9a900}
+.v span.t{display:block;padding:9px 12px 13px;font-weight:800;font-size:15px;line-height:1.3;min-height:3.5em}
+.warn{background:var(--sun);color:var(--ink);border-radius:22px;padding:16px 20px;margin-bottom:24px;font-weight:700;box-shadow:0 5px 0 #d9a900}
+.warn b{display:block;font-size:20px;margin-bottom:4px}
+.empty{padding:40px 0;color:var(--soft);font-size:19px;font-weight:800;text-align:center}
+.loadline{color:var(--soft);font-weight:800}
+footer{background:var(--grass);color:#fff;text-align:center;font-weight:800;padding:26px 16px 34px;position:relative}
+footer svg{position:absolute;left:0;right:0;top:-39px;width:100%;height:40px}
 </style>
-<main id="main"><p class="empty">Videolar ro'yxati yuklanmoqda…</p></main>
-<footer>Videolar rasmiy YouTube kanallaridan shu sahifa ichida ijro etiladi. Har kanaldan faqat uzun videolar olinadi, Shorts kirmaydi.</footer>
+<main id="main"><p class="empty">⏳ Multfilmlar yuklanmoqda…</p></main>
+<footer>
+  <svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q100 0 200 30 T400 25 T600 30 T800 20 T1000 30 T1200 20 V40z" fill="#6ccf4f"/></svg>
+  Hamma videolar shu sayt ichida ko'rsatiladi. Shorts yo'q, YouTube'ga chiqib ketmaydi. 🌈
+</footer>
 
+<style>
+.lock{position:fixed;inset:0;z-index:50;background:linear-gradient(#2b3b8f,#4a3ba8);color:#fff;display:none;place-items:center;text-align:center;padding:20px}
+.lock.on{display:grid}
+.lock .card{max-width:440px;width:100%}
+.lock .moon{font-size:90px;line-height:1}
+.lock h2{font-size:clamp(32px,6vw,46px);margin:10px 0 6px}
+.lock p{color:#dfe3ff;margin:0 0 18px;font-weight:700}
+.lock form{background:rgba(255,255,255,.12);border-radius:22px;padding:16px;display:grid;gap:10px}
+.lock label{font-weight:900}
+.lock input{font:inherit;font-size:20px;font-weight:800;border:0;border-radius:14px;padding:10px 14px;min-height:50px;text-align:center}
+.lock .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lock button{border:0;border-radius:99px;min-height:46px;padding:0 18px;font-weight:900;background:var(--sun);color:var(--ink)}
+.lock button.alt{background:rgba(255,255,255,.22);color:#fff}
+.lock .err{color:var(--sun);font-weight:900;min-height:1.5em}
+</style>
 <div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockh">
   <div class="card">
     <div class="moon" id="lockicon">🌙</div>
@@ -143,33 +186,37 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 40px}
   </div>
 </div>
 
-<div id="loader"style="position:absolute;left:-9999px;width:320px;height:180px" aria-hidden="true"></div>
+<div id="loaders" style="position:absolute;left:-9999px;top:0;width:320px;overflow:hidden" aria-hidden="true"></div>
 
 <script>
 {
-// Har kanaldan nechta video (14 kanal x 35 = 490 tagacha)
-const PER = 35;
+// Har kanaldan nechta video (18 kanal x 28 = ~500)
+const PER = 28;
 // l: til (uz/ru/en), t: mult = multfilm, edu = foydali/ta'limiy
 const CH = [
-  {k:'aqlvoy',  l:'uz', t:'mult', n:'Aqlvoy',               c:'#16a085', id:'UCQDYd3ZqCZ7CVhhX02uTWkw', d:'O\'zbek tiliga dublyaj qilingan multfilmlar, ertaklar va qo\'shiqlar'},
-  {k:'aimult',  l:'uz', t:'edu',  n:'Ta\'limiy multfilmlar', c:'#0e7c66', id:'UCv1BtyfgleZF4KeqKG_xpgA', d:'Maktabgacha ta\'lim uchun o\'zbekcha tarbiyaviy multfilmlar'},
-  {k:'fixiki',  l:'ru', t:'edu',  n:'Fixiki',               c:'#ff8a1f', id:'UCs_uv3QyUIQjBoL1Ij5BdlQ', d:'Texnika va narsalar qanday ishlashini tushuntiradi'},
-  {k:'tractor', l:'ru', t:'edu',  n:'Siniy traktor',        c:'#2f6fe0', id:'UCAC2gMyB4R2hCBTU3nitSCg', d:'Ranglar, raqamlar, hayvonlarni o\'rgatuvchi qo\'shiqlar'},
-  {k:'smesh',   l:'ru', t:'edu',  n:'Smeshariki',           c:'#2bb673', id:'UC5A-Wp9ujcr5g9sYagAafEA', d:'Smeshariki va «Pin-kod»: dunyoni bilish va fan haqida'},
-  {k:'luntik',  l:'ru', t:'mult', n:'Luntik',               c:'#8e6cff', id:'UCdgDIIKpFlpHB1L0LZnh5EQ', d:'Do\'stlik va yordam haqidagi mehribon hikoyalar'},
-  {k:'masha',   l:'ru', t:'mult', n:'Masha va Ayiq',        c:'#ff5d8f', id:'UCRv76wLBC73jiP7LX4C3l8Q', d:'Sho\'x Masha va mehribon Ayiq sarguzashtlari'},
-  {k:'barbos',  l:'ru', t:'mult', n:'Barboskinlar',         c:'#c9861a', id:'UC2el0G8cIcOOdjlHy2KOBkQ', d:'Kuchukchalar oilasi: munosabat va do\'stlik'},
-  {k:'cats',    l:'ru', t:'mult', n:'Uch mushuk',           c:'#3aa0ff', id:'UCdSaNPMpj-Vi_SF6_MAFpSw', d:'Uch mushukcha va ularning kundalik kashfiyotlari'},
-  {k:'soyuz',   l:'ru', t:'mult', n:'Soyuzmultfilm',        c:'#e0473a', id:'UCHS2LM1n3f5cyL-ebgkqyLw', d:'Klassik va yangi multfilmlar: Prostokvashino va boshqalar'},
-  {k:'numb',    l:'en', t:'edu',  n:'Numberblocks',         c:'#e5383b', id:'UCPlwvN0w4qFSP1FllALB92w', d:'Raqamlar va matematikani o\'yin orqali o\'rgatadi'},
-  {k:'blocks',  l:'en', t:'edu',  n:'Learning Blocks',      c:'#f4a100', id:'UCpbpfcZfo-hoDAx2m1blFhg', d:'Alphablocks: harflar va o\'qishni o\'rganish'},
-  {k:'scishow', l:'en', t:'edu',  n:'SciShow Kids',         c:'#00a6a6', id:'UCRFIPG2u1DxKLNuE3y2SjHA', d:'Kichik maktab yoshidagilar uchun qiziqarli fan'},
-  {k:'binocs',  l:'en', t:'edu',  n:'Dr. Binocs (Peekaboo)',c:'#7b4dff', id:'UCxlJ45KjG4XVcQ_hd8j227A', d:'Tabiat, kosmos va inson tanasi haqida qisqa darslar'}
+  {k:'aqlvoy',  l:'uz', t:'mult', n:'Aqlvoy',                c:'#12a37f', id:'UCQDYd3ZqCZ7CVhhX02uTWkw', d:'O\'zbek tilidagi multfilmlar, ertaklar va qo\'shiqlar'},
+  {k:'aimult',  l:'uz', t:'edu',  n:'Ta\'limiy multfilmlar',  c:'#0e8a6c', id:'UCv1BtyfgleZF4KeqKG_xpgA', d:'O\'zbekcha tarbiyaviy multfilmlar'},
+  {k:'fixiki',  l:'ru', t:'edu',  n:'Fixiki',                c:'#ff8a1f', id:'UCs_uv3QyUIQjBoL1Ij5BdlQ', d:'Narsalar qanday ishlashini o\'rgatadi'},
+  {k:'tractor', l:'ru', t:'edu',  n:'Siniy traktor',         c:'#2f6fe0', id:'UCAC2gMyB4R2hCBTU3nitSCg', d:'Ranglar, raqamlar va hayvonlar haqida qo\'shiqlar'},
+  {k:'smesh',   l:'ru', t:'edu',  n:'Smeshariki',            c:'#21a35f', id:'UC5A-Wp9ujcr5g9sYagAafEA', d:'Dumaloq do\'stlar va «Pin-kod» ilmiy sarguzashtlari'},
+  {k:'luntik',  l:'ru', t:'mult', n:'Luntik',                c:'#8c6cff', id:'UCdgDIIKpFlpHB1L0LZnh5EQ', d:'Oydan tushgan mehribon Luntik'},
+  {k:'masha',   l:'ru', t:'mult', n:'Masha va Ayiq',         c:'#ff6fae', id:'UCRv76wLBC73jiP7LX4C3l8Q', d:'Sho\'x Masha va mehribon Ayiq'},
+  {k:'barbos',  l:'ru', t:'mult', n:'Barboskinlar',          c:'#c9861a', id:'UC2el0G8cIcOOdjlHy2KOBkQ', d:'Kuchukchalar oilasi'},
+  {k:'cats',    l:'ru', t:'mult', n:'Uch mushuk',            c:'#3aa0ff', id:'UCdSaNPMpj-Vi_SF6_MAFpSw', d:'Uch mushukcha kashfiyotlari'},
+  {k:'soyuz',   l:'ru', t:'mult', n:'Soyuzmultfilm',         c:'#e0473a', id:'UCHS2LM1n3f5cyL-ebgkqyLw', d:'Prostokvashino va boshqa mashhur multfilmlar'},
+  {k:'bluey',   l:'en', t:'mult', n:'Bluey',                 c:'#3d7bd9', id:'UCVzLLZkDuFGAE2BGdBuBNBg', d:'Kuchukcha Bluey va uning oilasi'},
+  {k:'pocoyo',  l:'en', t:'mult', n:'Pocoyo',                c:'#26a6e0', id:'UCdknlZNiH-2VWrvjXkx9dJA', d:'Kichkina Pocoyo va do\'stlari'},
+  {k:'leotig',  l:'en', t:'mult', n:'Leo and Tig',           c:'#e8892b', id:'UCTyT2qgNMTKZ_Pmtg8nsMYA', d:'Leopard va yo\'lbars o\'rmon sarguzashtlari'},
+  {k:'sss',     l:'en', t:'edu',  n:'Super Simple Songs',    c:'#f2554e', id:'UCLsooMJoIpl_7ux2jvdPB-Q', d:'Ingliz tilini o\'rgatuvchi bolalar qo\'shiqlari'},
+  {k:'numb',    l:'en', t:'edu',  n:'Numberblocks',          c:'#e5383b', id:'UCPlwvN0w4qFSP1FllALB92w', d:'Raqamlar va matematika'},
+  {k:'blocks',  l:'en', t:'edu',  n:'Alphablocks',           c:'#f4a100', id:'UCpbpfcZfo-hoDAx2m1blFhg', d:'Harflar va o\'qish'},
+  {k:'scishow', l:'en', t:'edu',  n:'SciShow Kids',          c:'#0fa3a3', id:'UCRFIPG2u1DxKLNuE3y2SjHA', d:'Qiziqarli fan va tajribalar'},
+  {k:'binocs',  l:'en', t:'edu',  n:'Dr. Binocs',            c:'#7b4dff', id:'UCxlJ45KjG4XVcQ_hd8j227A', d:'Tabiat, kosmos va inson tanasi'}
 ];
-// "UC" o'rniga "UULF": kanalning faqat uzun videolari (Shorts va jonli efir kirmaydi)
+// "UC" o'rniga "UULF": kanalning faqat uzun videolari (Shorts va jonli efirlar kirmaydi)
 CH.forEach(c=>c.list='UULF'+c.id.slice(2));
-const LANGS=[['all','Barcha tillar'],['uz','🇺🇿 O\'zbekcha'],['ru','🇷🇺 Русский'],['en','🇬🇧 English']];
-const TYPES=[['all','Hammasi'],['mult','Multfilmlar'],['edu','Foydali']];
+const LANGS=[['all','🌍 Hammasi'],['uz','🇺🇿 O\'zbekcha'],['ru','🇷🇺 Русский'],['en','🇬🇧 English']];
+const TYPES=[['all','⭐ Hammasi'],['mult','🎬 Multfilmlar'],['edu','🧠 Foydali']];
 const LN={uz:'O\'zbekcha',ru:'Русский',en:'English'};
 
 const $=s=>document.querySelector(s);
@@ -191,17 +238,17 @@ function render(){
   const show=CH.filter(c=>(lang==='all'||c.l===lang)&&(type==='all'||c.t===type));
   visible=[];let html='';
   for(const c of show){
-    const head=`<h2><i style="background:${c.c}"></i>${esc(c.n)}<em>${LN[c.l]}</em><em>${c.t==='edu'?'Foydali':'Multfilm'}</em></h2>`;
-    if(c.failed){if(q)continue;html+=`<section class="sec">${head}<p class="sub">${esc(c.d)} · hozircha yuklanmadi, sahifani keyinroq yangilang</p></section>`;continue;}
-    if(!c.vids){if(!q)html+=`<section class="sec">${head}<p class="sub">Yuklanmoqda…</p></section>`;continue;}
+    const head=`<h2 style="background:${c.c}">${esc(c.n)}<em>${LN[c.l]}</em><em>${c.t==='edu'?'Foydali':'Multfilm'}</em></h2>`;
+    if(c.failed){if(!q)html+=`<section class="sec">${head}<p class="sub">${esc(c.d)} · hozircha yuklanmadi, keyinroq qayta urinib ko'riladi</p></section>`;continue;}
+    if(!c.vids){if(!q)html+=`<section class="sec">${head}<p class="sub loadline">⏳ Yuklanmoqda…</p></section>`;continue;}
     let vids=c.vids;
     if(q)vids=vids.filter(id=>(titles[id]||'').toLowerCase().includes(q)||c.n.toLowerCase().includes(q));
     if(!vids.length)continue;
-    const cards=vids.map(id=>{visible.push({id,c});return `<button class="v${id===curId?' on':''}" data-id="${id}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg"><span>${esc(titles[id]||c.n)}</span></button>`}).join('');
+    const cards=vids.map(id=>{visible.push({id,c});return `<button class="v${id===curId?' on':''}" style="--c:${c.c}" data-id="${id}"><span class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg"></span><span class="t">${esc(titles[id]||c.n)}</span></button>`}).join('');
     html+=`<section class="sec">${head}<p class="sub">${esc(c.d)} · ${vids.length} ta video</p><div class="grid">${cards}</div></section>`;
   }
-  const warn=(location.protocol==='file:'||apiFailed)?`<div class="warn"><b>Videolar bu oynada ochilmayapti</b>${location.protocol==='file:'?'Sayt kompyuterdagi fayl sifatida ochilgan. YouTube bunday holatda videoni ko\'rsatmaydi.':'Bu oyna YouTube pleyerini bloklayapti (masalan, Claude ichidagi ko\'rish oynasi yoki internet filtri).'} Saytni internet manzilidan oching: <u>shavkatovichb1-cyber.github.io/Anorzor-Mahalla/bolajon-tv/</u></div>`:'';
-  $('#main').innerHTML=warn+(html||`<p class="empty">Hech narsa topilmadi. Boshqa so'z yoki tilni tanlab ko'ring.</p>`);
+  const warn=(location.protocol==='file:'||apiFailed)?`<div class="warn"><b>Videolar bu oynada ochilmayapti</b>${location.protocol==='file:'?'Sayt kompyuterdagi fayl sifatida ochilgan.':'Bu oyna yoki internet filtri YouTube pleyerini bloklayapti.'} Saytni shu manzildan oching: <u>shavkatovichb1-cyber.github.io/Anorzor-Mahalla/bolajon-tv/</u></div>`:'';
+  $('#main').innerHTML=warn+(html||`<p class="empty">Hech narsa topilmadi 🙈 Boshqa so'z yoki tilni tanlab ko'r.</p>`);
   observeTitles();
 }
 
@@ -213,15 +260,14 @@ function pump(){
   while(busy<4&&queue.length){
     const id=queue.shift();busy++;
     fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+id).then(r=>r.json()).then(j=>{
-      if(j&&j.title){titles[id]=j.title;store.set('bt-titles',titles);document.querySelectorAll(`.v[data-id="${id}"] span`).forEach(s=>s.textContent=j.title);if(id===curId)$('#ttl').textContent=j.title;}
+      if(j&&j.title){titles[id]=j.title;store.set('bt-titles',titles);document.querySelectorAll(`.v[data-id="${id}"] .t`).forEach(s=>s.textContent=j.title);if(id===curId)$('#ttl').textContent=j.title;}
     }).catch(()=>{}).finally(()=>{busy--;pump();});
   }
 }
 
-// Sahifa ichidagi pleyer: YouTube'ning o'z tugmalari o'chirilgan, ustida himoya qatlami bor,
-// shuning uchun logotip, nom yoki tavsiyalarni bosib YouTube'ga chiqib bo'lmaydi.
+// ---- Pleyer ----
 // Pleyer "sandbox" ichida: allow-popups va allow-top-navigation YO'Q, ya'ni pleyer
-// yangi oyna, YouTube sahifasi yoki YouTube ilovasini ocha olmaydi, saytdan chiqarib yubora olmaydi.
+// yangi oyna, YouTube sahifasi yoki ilovasini ocha olmaydi. Ustida himoya qatlami bor.
 let P=null,pReady=false,pending=null,apiReady=false;
 function makePlayer(id){
   const f=document.createElement('iframe');
@@ -233,7 +279,8 @@ function makePlayer(id){
   f.src=`https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&autoplay=1&controls=0&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&origin=${encodeURIComponent(location.origin)}`;
   $('#yt').replaceWith(f);
   P=new YT.Player(f,{events:{onReady:()=>{pReady=true;if(pending&&pending!==id){P.loadVideoById(pending)}pending=null},
-    onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)step(1);ui()}}});
+    onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)step(1);ui(false)},
+    onError:()=>setTimeout(()=>step(1),1500)}});
 }
 function load(id){
   if(pReady)P.loadVideoById(id);
@@ -248,7 +295,7 @@ function ui(count){
   const st=P.getPlayerState(),playing=st===1||st===3;
   if(count)tick(st===1);
   $('#pp').textContent=playing?'⏸':'▶';
-  $('#screen').classList.toggle('paused',curId&&!playing);
+  $('#screen').classList.toggle('paused',!!curId&&!playing);
   $('#mute').textContent=P.isMuted()?'🔇':'🔊';
   const d=P.getDuration()||0,t=P.getCurrentTime()||0;
   if(!seeking)$('#seek').value=d?Math.round(t/d*1000):0;
@@ -257,9 +304,9 @@ function ui(count){
 setInterval(()=>ui(true),500);
 function toggle(){if(!pReady||!curId)return;if(locked())return showLock();const st=P.getPlayerState();st===1||st===3?P.pauseVideo():P.playVideo();}
 $('#shield').onclick=toggle;$('#pp').onclick=toggle;
-$('#mute').onclick=()=>{if(!pReady)return;P.isMuted()?P.unMute():P.mute();ui()};
+$('#mute').onclick=()=>{if(!pReady)return;P.isMuted()?P.unMute():P.mute();ui(false)};
 $('#seek').addEventListener('input',()=>{seeking=true});
-$('#seek').addEventListener('change',()=>{if(pReady){P.seekTo(($('#seek').value/1000)*(P.getDuration()||0),true)}seeking=false});
+$('#seek').addEventListener('change',()=>{if(pReady)P.seekTo(($('#seek').value/1000)*(P.getDuration()||0),true);seeking=false});
 $('#fs').onclick=()=>{const s=$('#stage');try{if(document.fullscreenElement)document.exitFullscreen();else(s.requestFullscreen||s.webkitRequestFullscreen).call(s)}catch(e){}};
 document.addEventListener('contextmenu',e=>{if(e.target.closest('#screen'))e.preventDefault()});
 
@@ -282,7 +329,7 @@ function tick(playing){
 let gateMode='lock',ansOk=0;
 function newQ(){const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);ansOk=a*b;$('#qtext').textContent=`Kattalar uchun: ${a} × ${b} = ?`;$('#ans').value='';$('#err').textContent='';$('#ans').hidden=false;$('#gok').hidden=false;$('#limits').hidden=true;}
 function showLock(){gateMode='lock';$('#lockicon').textContent='🌙';$('#lockh').textContent='Bugungi vaqt tugadi!';$('#lockp').textContent="Endi ko'zlarimiz dam olsin. Ertaga yana ko'ramiz!";$('#gcancel').hidden=true;newQ();$('#lock').classList.add('on');}
-function showSettings(){gateMode='set';$('#lockicon').textContent='⏰';$('#lockh').textContent="Ko'rish vaqtini sozlash";$('#lockp').textContent="Har kuni qancha vaqt multfilm ko'rish mumkinligini tanlang.";$('#gcancel').hidden=false;newQ();$('#lock').classList.add('on');}
+function showSettings(){gateMode='set';$('#lockicon').textContent='⏰';$('#lockh').textContent="Ko'rish vaqtini sozlash";$('#lockp').textContent="Har kuni qancha vaqt ko'rish mumkinligini tanlang.";$('#gcancel').hidden=false;newQ();$('#lock').classList.add('on');}
 function closeLock(){$('#lock').classList.remove('on');}
 $('#tset').onclick=showSettings;
 $('#gcancel').onclick=closeLock;
@@ -305,60 +352,76 @@ tick(false);
 
 function play(id,scroll){
   const v=visible.find(x=>x.id===id);if(!v)return;curId=id;
-  $('#ph').style.display='none';
   if(locked())return showLock();
+  $('#ph').style.display='none';
   load(id);
   $('#ttl').textContent=titles[id]||v.c.n;
   document.querySelectorAll('.v.on').forEach(b=>b.classList.remove('on'));
   document.querySelectorAll(`.v[data-id="${id}"]`).forEach(b=>b.classList.add('on'));
-  if(scroll)$('#screen').scrollIntoView({behavior:'smooth',block:'center'});
+  if(scroll)$('#stage').scrollIntoView({behavior:'smooth',block:'center'});
 }
-function step(d){const i=visible.findIndex(x=>x.id===curId);const n=visible[(i<0?0:i+d+visible.length)%visible.length];if(n)play(n.id,false);}
+function step(d){if(!visible.length)return;const i=visible.findIndex(x=>x.id===curId);const n=visible[(i<0?0:i+d+visible.length)%visible.length];if(n)play(n.id,false);}
 $('#main').addEventListener('click',e=>{const b=e.target.closest('.v');if(b)play(b.dataset.id,true)});
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#rand').onclick=()=>{if(visible.length)play(visible[Math.floor(Math.random()*visible.length)].id,false)};
 
 function stats(){
   const n=CH.reduce((s,c)=>s+(c.vids?c.vids.length:0),0);
-  $('#count').textContent=n?`✓ ${n} ta video`:'Yuklanmoqda…';
+  const wait=CH.filter(c=>!c.vids&&!c.failed).length;
+  $('#count').textContent=n?`📺 ${n} ta video`+(wait?' …':''):'⏳ Yuklanmoqda…';
   $('#langstat').innerHTML=['uz','ru','en'].map(l=>{const cs=CH.filter(c=>c.l===l);const m=cs.reduce((s,c)=>s+(c.vids?c.vids.length:0),0);return `<div><span>${LN[l]}</span><span>${cs.length} kanal · ${m} video</span></div>`}).join('');
 }
 
-// Kanal ro'yxatlarini YouTube pleyeri orqali olish (1 kunlik kesh)
-const cache=store.get('bt-lists2')||{};
+// ---- Kanal ro'yxatlarini olish ----
+// Har kanal uchun alohida yashirin pleyer ochiladi (bir vaqtda 4 tadan), ro'yxat olinadi va pleyer yopiladi.
+const CK='bt-lists4';
+const cache=store.get(CK)||{};
 CH.forEach(c=>{const h=cache[c.k];if(h&&Date.now()-h.t<864e5&&h.v.length)c.vids=h.v});
 stats();render();
 
-const todo=CH.filter(c=>!c.vids);
-{
-  window.onYouTubeIframeAPIReady=()=>{
-    apiReady=true;
-    if(pending){const p=pending;pending=null;makePlayer(p);}
-    if(!todo.length)return;
-    let i=0,timer;
-    const p=new YT.Player('loader',{height:180,width:320,playerVars:{autoplay:0,mute:1},events:{onReady:next,onStateChange:e=>{if(e.data===YT.PlayerState.CUED)grab(false)}}});
-    function next(){
-      if(i>=todo.length)return;
-      p.cuePlaylist({listType:'playlist',list:todo[i].list});
-      clearTimeout(timer);timer=setTimeout(()=>grab(true),9000);
-    }
-    function grab(timeout){
-      const c=todo[i];if(!c)return;
-      const ids=(p.getPlaylist&&p.getPlaylist())||[];
-      if(!ids.length&&!timeout)return;
-      clearTimeout(timer);
-      if(ids.length){c.vids=[...new Set(ids)].slice(0,PER);cache[c.k]={t:Date.now(),v:c.vids};store.set('bt-lists2',cache);}
+function fetchList(c){
+  return new Promise(res=>{
+    const host=document.createElement('div');$('#loaders').appendChild(host);
+    let p,iv,done=false;
+    const finish=ids=>{if(done)return;done=true;clearInterval(iv);clearTimeout(to);try{p.destroy()}catch(e){}try{host.remove()}catch(e){}res(ids||[])};
+    const to=setTimeout(()=>finish([]),20000);
+    try{
+      p=new YT.Player(host,{width:320,height:180,host:'https://www.youtube-nocookie.com',
+        playerVars:{listType:'playlist',list:c.list,autoplay:0,mute:1,controls:0},
+        events:{onReady:()=>{iv=setInterval(()=>{let ids=[];try{ids=p.getPlaylist()||[]}catch(e){}if(ids.length)finish(ids)},300)},
+                onError:()=>{setTimeout(()=>{let ids=[];try{ids=p.getPlaylist()||[]}catch(e){}finish(ids)},1500)}}});
+    }catch(e){finish([])}
+  });
+}
+async function loadAll(list){
+  let i=0;
+  const worker=async()=>{
+    while(i<list.length){
+      const c=list[i++];
+      let ids=await fetchList(c);
+      if(!ids.length)ids=await fetchList(c); // bir marta qayta urinish
+      if(ids.length){c.vids=[...new Set(ids)].slice(0,PER);c.failed=false;cache[c.k]={t:Date.now(),v:c.vids};store.set(CK,cache);}
       else c.failed=true;
-      i++;stats();render();next();
+      stats();render();
     }
   };
-  const fail=()=>{apiFailed=true;todo.forEach(c=>{if(!c.vids)c.failed=true});render();};
-  if(location.protocol==='file:'){fail();}else{
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  if(list.length&&list.every(c=>c.failed)){apiFailed=true;render();}
+}
+
+const todo=CH.filter(c=>!c.vids);
+window.onYouTubeIframeAPIReady=()=>{
+  apiReady=true;
+  if(pending){const p=pending;pending=null;makePlayer(p);}
+  if(todo.length)loadAll(todo);
+};
+const fail=()=>{apiFailed=true;todo.forEach(c=>{if(!c.vids)c.failed=true});stats();render();};
+if(location.protocol==='file:'){fail();}
+else{
   const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';
   s.onerror=fail;
-  // 15 soniyada birorta ro'yxat kelmasa, pleyer bloklangan deb hisoblaymiz
-  setTimeout(()=>{if(todo.length&&!todo.some(c=>c.vids||c.failed))fail()},15000);
+  setTimeout(()=>{if(!apiReady)fail()},20000);
   document.body.appendChild(s);
-  }
 }
 }
 </script>
