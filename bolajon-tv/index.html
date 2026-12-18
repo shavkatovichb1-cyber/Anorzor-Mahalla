@@ -191,11 +191,13 @@ footer svg{position:absolute;left:0;right:0;top:-39px;width:100%;height:40px}
 <script>
 {
 // Har kanaldan nechta video (18 kanal x 28 = ~500)
-const PER = 28;
+const PER = 24; // klassik kanallar uchun c.max ishlatiladi
 // l: til (uz/ru/en), t: mult = multfilm, edu = foydali/ta'limiy
 const CH = [
+  {k:'uzmult',  l:'uz', t:'classic', max:50, n:'O\'zbek multfilmlari', c:'#d4462e', id:'UCWB3E1mj8cfgqA0vuLZ-ZRw', d:'Kenja Botir, Zumrad va Qimmat, To\'g\'rivoy bilan Egrivoy va boshqa o\'zbek multfilmlari'},
   {k:'aqlvoy',  l:'uz', t:'mult', n:'Aqlvoy',                c:'#12a37f', id:'UCQDYd3ZqCZ7CVhhX02uTWkw', d:'O\'zbek tilidagi multfilmlar, ertaklar va qo\'shiqlar'},
   {k:'aimult',  l:'uz', t:'edu',  n:'Ta\'limiy multfilmlar',  c:'#0e8a6c', id:'UCv1BtyfgleZF4KeqKG_xpgA', d:'O\'zbekcha tarbiyaviy multfilmlar'},
+  {k:'sovclass', l:'ru', t:'classic', max:50, n:'Sovet multfilmlari', c:'#b5462b', id:'UCrlFHstLFNA_HsIV7AveNzA', d:'Soyuzmultfilm\'ning eski klassik multfilmlari'},
   {k:'fixiki',  l:'ru', t:'edu',  n:'Fixiki',                c:'#ff8a1f', id:'UCs_uv3QyUIQjBoL1Ij5BdlQ', d:'Narsalar qanday ishlashini o\'rgatadi'},
   {k:'tractor', l:'ru', t:'edu',  n:'Siniy traktor',         c:'#2f6fe0', id:'UCAC2gMyB4R2hCBTU3nitSCg', d:'Ranglar, raqamlar va hayvonlar haqida qo\'shiqlar'},
   {k:'smesh',   l:'ru', t:'edu',  n:'Smeshariki',            c:'#21a35f', id:'UC5A-Wp9ujcr5g9sYagAafEA', d:'Dumaloq do\'stlar va «Pin-kod» ilmiy sarguzashtlari'},
@@ -216,7 +218,8 @@ const CH = [
 // "UC" o'rniga "UULF": kanalning faqat uzun videolari (Shorts va jonli efirlar kirmaydi)
 CH.forEach(c=>c.list='UULF'+c.id.slice(2));
 const LANGS=[['all','🌍 Hammasi'],['uz','🇺🇿 O\'zbekcha'],['ru','🇷🇺 Русский'],['en','🇬🇧 English']];
-const TYPES=[['all','⭐ Hammasi'],['mult','🎬 Multfilmlar'],['edu','🧠 Foydali']];
+const TYPES=[['all','⭐ Hammasi'],['classic','🏺 Klassika'],['mult','🎬 Multfilmlar'],['edu','🧠 Foydali']];
+const TN={classic:'Klassika',mult:'Multfilm',edu:'Foydali'};
 const LN={uz:'O\'zbekcha',ru:'Русский',en:'English'};
 
 const $=s=>document.querySelector(s);
@@ -238,7 +241,7 @@ function render(){
   const show=CH.filter(c=>(lang==='all'||c.l===lang)&&(type==='all'||c.t===type));
   visible=[];let html='';
   for(const c of show){
-    const head=`<h2 style="background:${c.c}">${esc(c.n)}<em>${LN[c.l]}</em><em>${c.t==='edu'?'Foydali':'Multfilm'}</em></h2>`;
+    const head=`<h2 style="background:${c.c}">${esc(c.n)}<em>${LN[c.l]}</em><em>${TN[c.t]}</em></h2>`;
     if(c.failed){if(!q)html+=`<section class="sec">${head}<p class="sub">${esc(c.d)} · hozircha yuklanmadi, keyinroq qayta urinib ko'riladi</p></section>`;continue;}
     if(!c.vids){if(!q)html+=`<section class="sec">${head}<p class="sub loadline">⏳ Yuklanmoqda…</p></section>`;continue;}
     let vids=c.vids;
@@ -374,7 +377,7 @@ function stats(){
 
 // ---- Kanal ro'yxatlarini olish ----
 // Har kanal uchun alohida yashirin pleyer ochiladi (bir vaqtda 4 tadan), ro'yxat olinadi va pleyer yopiladi.
-const CK='bt-lists4';
+const CK='bt-lists5';
 const cache=store.get(CK)||{};
 CH.forEach(c=>{const h=cache[c.k];if(h&&Date.now()-h.t<864e5&&h.v.length)c.vids=h.v});
 stats();render();
@@ -400,7 +403,7 @@ async function loadAll(list){
       const c=list[i++];
       let ids=await fetchList(c);
       if(!ids.length)ids=await fetchList(c); // bir marta qayta urinish
-      if(ids.length){c.vids=[...new Set(ids)].slice(0,PER);c.failed=false;cache[c.k]={t:Date.now(),v:c.vids};store.set(CK,cache);}
+      if(ids.length){c.vids=[...new Set(ids)].slice(0,c.max||PER);c.failed=false;cache[c.k]={t:Date.now(),v:c.vids};store.set(CK,cache);}
       else c.failed=true;
       stats();render();
     }
